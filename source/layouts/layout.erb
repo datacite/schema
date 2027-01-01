@@ -59,6 +59,32 @@
             z-index: 1001;
         }
 
+        /* Let the skip link scroll past the header, even with the mobile menu open. */
+        body:has(#main-content:target) .navbar-fixed-top {
+            position: static;
+        }
+
+        /* At high zoom, remove the space reserved for the fixed header. */
+        @media (max-height: 320px) {
+            body:has(#main-content:target) .landing-header,
+            body:has(#main-content:target) .landing-header .motto {
+                padding-top: 0 !important;
+            }
+        }
+
+        .skip-link:focus {
+            position: fixed;
+            z-index: 1002;
+            top: 8px;
+            left: 8px;
+            padding: 8px 12px;
+            color: #243b54;
+            background-color: #fff;
+            outline: 2px solid currentColor;
+            outline-offset: -4px;
+            transition: none;
+        }
+
         .landing-header.start {
             height: auto;
             padding-top: 150px!important;
@@ -616,8 +642,11 @@
     <script id="datacite-toasts" data-site="metadata-schema" src="https://assets.datacite.org/javascripts/toast_notifications.js" integrity="sha384-GcQ+0oaToUM4aiWhvr9TGxAqENo62EqS5oqGlWBooarQhVPVZCx80Uk+QWf6zVg1" crossorigin="anonymous" async=""></script>
   </head>
   <body>
-    <%= partial "includes/header.html.erb" %>
-    <main id="main-content">
+    <a class="skip-link sr-only sr-only-focusable" href="#main-content">Skip to main content</a>
+    <header>
+      <%= partial "includes/header.html.erb" %>
+    </header>
+    <main id="main-content" tabindex="-1">
     <%= yield %>
     </main>
     <%= partial "includes/footer.html.erb" %>
